@@ -718,3 +718,58 @@ h1{
 .parfum-btn-acheter:hover {
   background: #9aab3d;
 }
+
+/* ===== MOBILE (écrans de 600px et moins) ===== */
+@media (max-width: 600px) {
+  /* En-tête : logo au-dessus, menu en dessous */
+  .entete {
+    height: auto;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 8px;
+  }
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+  .menu button { font-size: 13px; padding: 7px 10px; }
+
+  .accueil-hero { min-height: 75vh; padding: 40px 16px; }
+  .accueil-carte { padding: 40px 20px; }
+  .monimage3 { width: 100%; max-width: 300px; height: auto; }
+
+  h1 { font-size: 1.6em; padding-left: 16px; padding-right: 16px; }
+
+  /* Fournisseurs */
+  #page1 .image { margin: 20px 16px 30px; }
+  #monimage { width: 100%; height: auto; }
+  .page1-stats { gap: 24px; }
+  .boxcoutour {
+    box-sizing: border-box;
+    width: 94%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 10px;
+  }
+  .contour { box-sizing: border-box; width: 100%; padding: 12px; }
+
+  /* À propos */
+  .apropos-hero h1, #page3 h1 { font-size: 1.8em; margin-left: 16px; }
+  .apropos-citation, .apropos-cartes { margin-left: 16px; margin-right: 16px; }
+  .apropos-citation { padding: 18px 16px; font-size: 1.1em; }
+  .apropos-intro, .apropos-conclusion { padding-left: 16px; padding-right: 16px; }
+
+  /* Parfums */
+  .parfums-sous-titre { padding: 0 16px; }
+  .parfum-carte { width: calc(100% - 32px); max-width: 320px; }
+  .parfum-titre-prix { justify-content: space-between; gap: 12px; }
+}
+
+/* Formulaire de contact plus compact sur mobile */
+@media (max-width: 600px) {
+  .reference h2 { margin: 0 0 12px; }
+  .contact br { display: none; }
+  .contact { gap: 12px; }
+}
