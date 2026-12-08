@@ -252,7 +252,7 @@ document.getElementById('bouton').addEventListener('click', function(){
     + "Je suis " + nom + ", fournisseur de la société " + nomdesociete + ".\n\n"
     + "Je suis très intéressé.e pour être affiché dans votre base de données.\n\n"
     + message + "\n\n"
-    + "Mes disponibilités sont les suivantes : " + 
+    + "Mes disponibilités sont les suivantes : \n\n"
     + "Bien Cordialement,\n\n"
     + nom;
 
@@ -437,3 +437,33 @@ window.goToIngredient = function(key) {
 window.acheterParfum = function() {
   alert("Malheureusement nous n'avons pas encore de stock disponible, n'hésitez pas à nous contacter pour plus d'informations.");
 };
+
+// ---- Newsletter et formulaire de contact ----
+// Collez ici l'URL de votre application web Google Apps Script (elle finit par /exec)
+const URL_ENVOI = 'COLLEZ_VOTRE_URL_ICI';
+
+document.querySelectorAll('.kan-form').forEach(form => {
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const statut = form.querySelector('.kan-statut');
+    const envoyer = form.querySelector('button[type="submit"]');
+    const donnees = new URLSearchParams(new FormData(form));
+    donnees.append('type', form.dataset.type);
+
+    envoyer.disabled = true;
+    statut.textContent = 'Envoi en cours…';
+    try {
+      const reponse = await fetch(URL_ENVOI, { method: 'POST', body: donnees });
+      const resultat = await reponse.json();
+      if (!resultat.ok) throw new Error(resultat.erreur);
+      form.reset();
+      statut.textContent = form.dataset.type === 'newsletter'
+        ? 'Merci, votre inscription est enregistrée.'
+        : 'Merci, votre message a bien été envoyé.';
+    } catch (erreur) {
+      statut.textContent = "L'envoi a échoué. Réessayez ou écrivez-nous à aurelien.lule@gmail.com.";
+    } finally {
+      envoyer.disabled = false;
+    }
+  });
+});

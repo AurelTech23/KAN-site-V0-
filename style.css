@@ -773,3 +773,35 @@ h1{
   .contact br { display: none; }
   .contact { gap: 12px; }
 }
+
+/* ===== NEWSLETTER ET CONTACT ===== */
+#page4 { background: linear-gradient(160deg, #fff0c4 0%, #ffffff 60%); }
+.kan-newsletter, .kan-contact { text-align: center; padding: 40px 20px; }
+.kan-newsletter h2 { color: #b1c04a; margin: 0 0 8px; }
+.kan-newsletter p { color: #666; }
+.kan-form { display: flex; flex-direction: column; gap: 12px; max-width: 460px; margin: 0 auto; }
+.kan-form input[type="text"], .kan-form input[type="email"], .kan-form textarea {
+  font: inherit;
+  padding: 12px 16px;
+  border: 1.5px solid #b1c04a;
+  border-radius: 12px;
+  background: white;
+  box-sizing: border-box;
+  width: 100%;
+}
+.kan-form textarea { resize: vertical; }
+.kan-consentement { display: flex; gap: 8px; align-items: flex-start; text-align: left; font-size: 0.9em; }
+.kan-form button {
+  font: inherit;
+  background: #b1c04a;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 12px;
+  cursor: pointer;
+}
+.kan-form button:hover { background: #9aab3d; }
+.kan-form button:disabled { opacity: 0.6; cursor: wait; }
+.kan-statut { margin: 0; min-height: 1.2em; }
+.kan-form small { color: #777; }
+.kan-form .kan-piege { position: absolute; left: -9999px; width: 1px; }

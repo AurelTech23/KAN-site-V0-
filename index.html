@@ -28,6 +28,7 @@
         <button onclick="showPage('page1')">Fournisseurs</button>
         <button onclick="showPage('page2')">À propos de nous</button>
         <button onclick="showPage('page3')">Parfums</button>
+        <button onclick="showPage('page4')">Contact</button>
       </div>
     </div>
  <!-- PAGE 0 — Accueil -->
@@ -63,6 +64,23 @@
           Voir la carte des fournisseurs
         </button>
           <img src="/src/logo-du-bas.png" alt="KAN" class="monimage3" />
+      </section>
+
+      <!-- NEWSLETTER -->
+      <section class="kan-newsletter">
+        <h2>Recevoir la newsletter</h2>
+        <p>Soyez informé du lancement d'Embellie, prévu en 2027.</p>
+        <form class="kan-form" data-type="newsletter">
+          <input type="email" name="email" placeholder="Votre email" aria-label="Votre email" maxlength="200" required />
+          <label class="kan-consentement">
+            <input type="checkbox" name="consentement" value="oui" required />
+            <span>J'accepte de recevoir la newsletter KAN par email.</span>
+          </label>
+          <input type="text" name="site" class="kan-piege" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button type="submit">S'inscrire</button>
+          <p class="kan-statut" role="status"></p>
+          <small>Désinscription à tout moment en écrivant à aurelien.lule@gmail.com.</small>
+        </form>
       </section>
 
       <div class="enfin">
@@ -259,6 +277,24 @@
     <div class="enfin">
  </div>
     </div>
+    <!-- PAGE 4 — Contact -->
+    <div id="page4" class="page">
+      <section class="kan-contact">
+        <h1>Contactez-nous</h1>
+        <form class="kan-form" data-type="contact">
+          <input type="text" name="nom" placeholder="Prénom Nom" aria-label="Prénom Nom" maxlength="100" required />
+          <input type="email" name="email" placeholder="Votre email" aria-label="Votre email" maxlength="200" required />
+          <input type="text" name="sujet" placeholder="Sujet" aria-label="Sujet" maxlength="150" required />
+          <textarea name="message" rows="6" placeholder="Votre message" aria-label="Votre message" maxlength="3000" required></textarea>
+          <input type="text" name="site" class="kan-piege" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button type="submit">Envoyer</button>
+          <p class="kan-statut" role="status"></p>
+          <small>Vos données servent uniquement à vous répondre. Pour les consulter ou les supprimer : aurelien.lule@gmail.com.</small>
+        </form>
+      </section>
+      <div class="enfin"></div>
+    </div>
+
     <div
       id="kanjiPopup"
       style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:9999; justify-content:center; align-items:center; flex-direction:column;"
