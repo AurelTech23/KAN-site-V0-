@@ -435,7 +435,7 @@ window.goToIngredient = function(key) {
 };
 
 window.acheterParfum = function() {
-  alert("Malheureusement nous n'avons pas encore de stock disponible, n'hésitez pas à nous contacter pour plus d'informations.");
+  alert("Malheureusement nous n'avons pas encore de stock disponible, n'hésitez pas à vous inscrire à notre Newsletter pour précommander notre parfum à sa sortie.");
 };
 
 // ---- Newsletter et formulaire de contact ----
@@ -461,7 +461,7 @@ document.querySelectorAll('.kan-form').forEach(form => {
         ? 'Merci, votre inscription est enregistrée.'
         : 'Merci, votre message a bien été envoyé.';
     } catch (erreur) {
-      statut.textContent = "L'envoi a échoué. Réessayez ou écrivez-nous à aurelien.lule@gmail.com.";
+      statut.textContent = "L'envoi a échoué. Réessayez ou écrivez-nous à aurelien.lule@kanparfum.fr.";
     } finally {
       envoyer.disabled = false;
     }
