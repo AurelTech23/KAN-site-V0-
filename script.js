@@ -257,7 +257,7 @@ document.getElementById('bouton').addEventListener('click', function(){
     + nom;
 
 
-  var mailto = "mailto:aurelien.lule@gmail.com"
+  var mailto = "mailto:aurelien.lule@kanparfum.fr"
     + "?subject=" + encodeURIComponent("Demande de référencement de " + nomdesociete)
     + "&body=" + encodeURIComponent(corps);
 
@@ -440,7 +440,7 @@ window.acheterParfum = function() {
 
 // ---- Newsletter et formulaire de contact ----
 // Collez ici l'URL de votre application web Google Apps Script (elle finit par /exec)
-const URL_ENVOI = 'COLLEZ_VOTRE_URL_ICI';
+const URL_ENVOI = 'https://script.google.com/macros/s/AKfycbzO3I_L0OPmdbkPudC3079MSG4swDpCni3BXo0wtb_Xuxd48WP-CzPZbOeGtFgWaVLE/exec';
 
 document.querySelectorAll('.kan-form').forEach(form => {
   form.addEventListener('submit', async event => {
