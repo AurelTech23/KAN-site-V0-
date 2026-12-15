@@ -174,7 +174,7 @@ matieresParPays.forEach(function (entry) {
   const libelle = nb > 1 ? nb + ' matières premières' : '1 matière première';
 
   const popup = `
-  <div style="gap:10px; width:270px;">
+  <div style="gap:10px; width:360px;">
     <div style="display:flex; flex-direction:row; align-items:flex-start;">
       ${header}
       <div style="display:flex; flex-direction:column; align-items:flex-start;">
@@ -182,13 +182,13 @@ matieresParPays.forEach(function (entry) {
         <p style="margin:5px; font-size:12px;">${entry.intro}</p>
       </div>
     </div>
-    <div style="max-height:170px; overflow-y:auto; border-top:1px solid #eee; border-bottom:1px solid #eee; margin:6px 0; padding:4px 0;">
+    <div style="column-count:2; column-gap:10px; border-top:1px solid #eee; border-bottom:1px solid #eee; margin:6px 0; padding:4px 0;">
       ${liste}
     </div>
     <p style="margin:5px 0; font-size:12px;">📍 ${entry.pays} — ${libelle}</p>
   </div>`;
 
-  const marker = L.marker(entry.coords).addTo(map).bindPopup(popup);
+  const marker = L.marker(entry.coords).addTo(map).bindPopup(popup, { maxWidth: 400, autoPan: true });
   marker.on('click', function () { map.flyTo(entry.flyTo, entry.zoom); });
   markersParPays[entry.pays] = marker;
 });
