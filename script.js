@@ -446,10 +446,12 @@ document.querySelectorAll('.kan-form').forEach(form => {
   form.addEventListener('submit', async event => {
     event.preventDefault();
     const statut = form.querySelector('.kan-statut');
+    statut.classList.remove('erreur');
     const envoyer = form.querySelector('button[type="submit"]');
     for (const champ of form.querySelectorAll('[required]')) {
       if (!champ.value.trim()) {
         statut.textContent = 'Veuillez remplir tous les champs obligatoires.';
+        statut.classList.add('erreur');
         champ.focus();
         return;
       }
@@ -458,6 +460,7 @@ document.querySelectorAll('.kan-form').forEach(form => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (email && !emailRegex.test(email.value.trim())) {
       statut.textContent = 'Veuillez entrer une adresse e-mail valide.';
+        statut.classList.add('erreur');
       email.focus();
       return;
     }
@@ -476,6 +479,7 @@ document.querySelectorAll('.kan-form').forEach(form => {
         : 'Merci, votre message a bien été envoyé.';
     } catch (erreur) {
       statut.textContent = "L'envoi a échoué. Réessayez ou écrivez-nous à aurelien.lule@kanparfum.fr.";
+      statut.classList.add('erreur');
     } finally {
       envoyer.disabled = false;
     }

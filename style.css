@@ -807,6 +807,7 @@ h1{
 .kan-form button:hover { background: #9aab3d; }
 .kan-form button:disabled { opacity: 0.6; cursor: wait; }
 .kan-statut { margin: 0; min-height: 1.2em; }
+.kan-statut.erreur { color: #d9534f; }
 .kan-form small { color: #777; }
 .kan-form .kan-piege { position: absolute; left: -9999px; width: 1px; }
 
