@@ -860,3 +860,33 @@ h1{
 @media (max-width: 600px) {
   .kan-footer-colonnes { grid-template-columns: repeat(2, 1fr); gap: 24px; }
 }
+
+/* ===== PAGE POLITIQUE DE CONFIDENTIALITÉ ===== */
+.legal {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 60px 20px 40px;
+}
+.legal h1 {
+  color: #b1c04a;
+  font-size: 2.2em;
+  border-left: 5px solid #b1c04a;
+  padding-left: 15px;
+}
+.legal-maj {
+  color: #888;
+  font-style: italic;
+  font-size: 0.9em;
+}
+.legal-contenu h2 {
+  color: #b1c04a;
+  font-size: 1.2em;
+  margin: 28px 0 8px;
+}
+.legal-contenu p, .legal-contenu li {
+  color: #555;
+  line-height: 1.8;
+  font-size: 0.95em;
+}
+.legal-contenu ul { padding-left: 20px; }
+.legal-contenu a { color: #b1c04a; }
