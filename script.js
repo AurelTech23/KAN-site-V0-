@@ -137,7 +137,7 @@ const matieresParPays = [
   {
     pays: 'Hongrie',
     coords: [47.16, 19.50],
-    flyTo: [46.819361, 19.047064],
+    flyTo: [45.4, 19.40],
     zoom: 6,
     image: 'https://tse2.mm.bing.net/th/id/OIP.SJX0_0e_BZquq5gL4mCsjgHaE8?rs=1&pid=ImgDetMain&o=7&rm=3',
     intro: 'Fenouil doux des plaines hongroises.',
@@ -163,18 +163,19 @@ const markersParPays = {};
 matieresParPays.forEach(function (entry) {
   const liste = entry.matieres.map(function (mp) {
     const bio = mp[2] ? ' · 🌱 Bio' : ' · Pas bio';
-    return '<p style="margin:4px 5px; font-size:12px;">🌿 <strong>' + mp[0] + '</strong> — ' + mp[1] + bio + '</p>';
+    return '<p style="margin:2px 5px; font-size:11px; line-height:1.3;">🌿 <strong>' + mp[0] + '</strong> — ' + mp[1] + bio + '</p>';
   }).join('');
 
   const header = entry.image
-    ? '<img src="' + entry.image + '" style="width:100px; height:100px; object-fit:cover; border-radius:8px;">'
-    : '<div style="width:100px; height:100px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:48px; background:#f4efe8;">' + (entry.emoji || '🌍') + '</div>';
+    ? '<img src="' + entry.image + '" style="width:80px; height:80px; object-fit:cover; border-radius:8px;">'
+    : '<div style="width:80px; height:80px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:40px; background:#f4efe8;">' + (entry.emoji || '🌍') + '</div>';
 
   const nb = entry.matieres.length;
   const libelle = nb > 1 ? nb + ' matières premières' : '1 matière première';
+  const colonnes = nb > 8 ? 3 : 2;
 
   const popup = `
-  <div style="gap:10px; width:360px;">
+  <div style="gap:10px; width:420px;">
     <div style="display:flex; flex-direction:row; align-items:flex-start;">
       ${header}
       <div style="display:flex; flex-direction:column; align-items:flex-start;">
@@ -182,13 +183,13 @@ matieresParPays.forEach(function (entry) {
         <p style="margin:5px; font-size:12px;">${entry.intro}</p>
       </div>
     </div>
-    <div style="column-count:2; column-gap:10px; border-top:1px solid #eee; border-bottom:1px solid #eee; margin:6px 0; padding:4px 0;">
+    <div style="column-count:${colonnes}; column-gap:10px; border-top:1px solid #eee; border-bottom:1px solid #eee; margin:6px 0; padding:4px 0;">
       ${liste}
     </div>
     <p style="margin:5px 0; font-size:12px;">📍 ${entry.pays} — ${libelle}</p>
   </div>`;
 
-  const marker = L.marker(entry.coords).addTo(map).bindPopup(popup, { maxWidth: 400, autoPan: true });
+  const marker = L.marker(entry.coords).addTo(map).bindPopup(popup, { maxWidth: 460, autoPan: true, autoPanPadding: L.point ? L.point(40, 40) : [40, 40] });
   marker.on('click', function () { map.flyTo(entry.flyTo, entry.zoom); });
   markersParPays[entry.pays] = marker;
 });
