@@ -240,7 +240,7 @@ h1, h2, h3 {
 }
 
 .monimage2{
-  height : 35px;
+  height : 44px;
   display: block;
   cursor: pointer;
 }
@@ -643,6 +643,7 @@ h1{
 .parfum-titre-prix h2 {
   color: #b1c04a;
   font-family: 'Playfair Display', serif;
+  font-size: 1.9em;
   margin: 0;
 }
 
