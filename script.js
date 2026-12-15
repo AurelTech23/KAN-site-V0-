@@ -447,6 +447,20 @@ document.querySelectorAll('.kan-form').forEach(form => {
     event.preventDefault();
     const statut = form.querySelector('.kan-statut');
     const envoyer = form.querySelector('button[type="submit"]');
+    for (const champ of form.querySelectorAll('[required]')) {
+      if (!champ.value.trim()) {
+        statut.textContent = 'Veuillez remplir tous les champs obligatoires.';
+        champ.focus();
+        return;
+      }
+    }
+    const email = form.querySelector('input[type="email"]');
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (email && !emailRegex.test(email.value.trim())) {
+      statut.textContent = 'Veuillez entrer une adresse e-mail valide.';
+      email.focus();
+      return;
+    }
     const donnees = new URLSearchParams(new FormData(form));
     donnees.append('type', form.dataset.type);
 
