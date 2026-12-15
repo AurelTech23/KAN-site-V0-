@@ -27,7 +27,7 @@ h1, h2, h3 {
 
 .accueil-tag {
   display: inline-block;
-  font-size: 11px;
+  font-size: 18px;
   color: #b1c04a;
   text-transform: uppercase;
   opacity: 0;
@@ -643,7 +643,6 @@ h1{
 .parfum-titre-prix h2 {
   color: #b1c04a;
   font-family: 'Playfair Display', serif;
-  font-size: 1.9em;
   margin: 0;
 }
 
