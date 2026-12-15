@@ -1,5 +1,5 @@
 body{
-font-family:Geneva;
+font-family: Playfair Display;
 margin:0;
 padding:0;
 }
@@ -77,7 +77,7 @@ padding:0;
   color: black;
   padding: 5px 11px;
   border-radius: 12px;
-  font-family: Geneva;
+  font-family: Playfair Display;
   cursor: pointer;
   font-size: 14px;
   transition: all 0.3s ease;
@@ -137,7 +137,7 @@ padding:0;
   padding: 12px 32px;
   border-radius: 30px;
   font-size: 15px;
-  font-family: Geneva;
+  font-family: Playfair Display;
   cursor: pointer;
   letter-spacing: 0.5px;
   transition: all 0.3s ease;
@@ -197,7 +197,7 @@ padding:0;
   padding: 12px 32px;
   border-radius: 30px;
   font-size: 15px;
-  font-family: Geneva;
+  font-family: Playfair Display;
   cursor: pointer;
   transition: all 0.3s ease;
 }
@@ -638,7 +638,7 @@ h1{
 }
 .parfum-titre-prix h2 {
   color: #b1c04a;
-  font-family: Geneva;
+  font-family: Playfair Display;
   margin: 0;
 }
 
@@ -651,7 +651,7 @@ h1{
   color: grey;
   font-size: 1.6em;
   font-weight: 700;
-  font-family: Geneva;
+  font-family: Playfair Display;
   letter-spacing: 0.3px;
 }
 
@@ -708,7 +708,7 @@ h1{
   padding: 12px 0;
   border-radius: 30px;
   font-size: 15px;
-  font-family: Geneva;
+  font-family: Playfair Display;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -781,7 +781,7 @@ h1{
 .kan-newsletter p { color: #666; }
 .kan-form { display: flex; flex-direction: column; gap: 12px; max-width: 460px; margin: 0 auto; }
 .kan-form input[type="text"], .kan-form input[type="email"], .kan-form textarea {
-  font: Geneva;
+  font: Playfair Display;
   padding: 12px 16px;
   border: 1.5px solid #b1c04a;
   border-radius: 12px;
@@ -792,7 +792,7 @@ h1{
 .kan-form textarea { resize: vertical; }
 .kan-consentement { display: flex; gap: 8px; align-items: flex-start; text-align: left; font-size: 0.9em; }
 .kan-form button {
-  font: Geneva;
+  font: Playfair Display;
   background: #b1c04a;
   color: white;
   border: none;
