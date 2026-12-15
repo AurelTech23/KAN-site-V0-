@@ -478,7 +478,7 @@ document.querySelectorAll('.kan-form').forEach(form => {
         ? 'Merci, votre inscription est enregistrée.'
         : 'Merci, votre message a bien été envoyé.';
     } catch (erreur) {
-      statut.textContent = "L'envoi a échoué. Réessayez ou écrivez-nous à aurelien.lule@kanparfum.fr.";
+      statut.textContent = "Veuillez cocher la case pour accepter l'abonnement à la Newsletter.";
       statut.classList.add('erreur');
     } finally {
       envoyer.disabled = false;
