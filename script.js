@@ -41,174 +41,162 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 }).addTo(map);
 
 
-// Marqueurs
-const franceAnjouMarker = L.marker([47.47,-0.55]).addTo(map).bindPopup(`
+// Marqueurs : un point par pays listant toutes nos matières premières
+// (données : fichier « Matières carte.xlsx »)
+const matieresParPays = [
+  {
+    pays: 'France',
+    coords: [47.6, 2.4],
+    flyTo: [46.603354, 1.888334],
+    zoom: 5,
+    image: 'https://www.fermedelours.fr/wp-content/uploads/2021/03/lavande-fine-min.png',
+    intro: 'Cœur de notre approvisionnement en huiles essentielles.',
+    matieres: [
+      ['Amande amère', 'LRD', false],
+      ['Angélique semence', 'PCW', false],
+      ['Bouleau rectifié', 'PCW', false],
+      ['Cade', 'Golgemma', true],
+      ['Camomille romaine', 'LRD', false],
+      ['Carotte', 'LRD', false],
+      ['Cataire citronnée', 'LRD', true],
+      ['Cèdre de Lubéron', 'LRD', false],
+      ['Coriandre feuille', 'Quosentis', false],
+      ['Estragon', 'Florihana', true],
+      ['Immortelle', 'LRD', true],
+      ['Lavande fine', 'LRD', true],
+      ['Menthe poivrée', 'Golgemma', true],
+      ['Monarde', 'Golgemma', false],
+      ['Pin sylvestre', 'Golgemma', true],
+      ['Romarin camphre', 'Golgemma', true],
+      ['Sauge sclarée', 'Golgemma', true],
+      ['Thym géraniol', 'LRD', false],
+      ['Verveine citronnée', 'Florihana', true]
+    ]
+  },
+  {
+    pays: 'Italie',
+    coords: [41.87, 12.57],
+    flyTo: [43.828633, 11.174411],
+    zoom: 6,
+    image: 'https://minnetonkaorchards.com/wp-content/uploads/2021/06/Bergamot-Orange-Tree-640x427.jpg',
+    intro: 'Agrumes et herbes aromatiques méditerranéennes.',
+    matieres: [
+      ['Bergamotte', 'LRD', true],
+      ['Citron', 'PCW', false],
+      ['Orange sanguine', 'Quosentis', false],
+      ['Pamplemousse blanc', 'Florihana', true],
+      ['Petit grain mandarinier pur', 'Quosentis', false]
+    ]
+  },
+  {
+    pays: 'Espagne',
+    coords: [40.46, -3.74],
+    flyTo: [40.854495, -3.869755],
+    zoom: 6,
+    image: 'https://img.cuisineaz.com/1200x675/2020/11/30/i156336-citron-vert.jpeg',
+    intro: 'Résines et conifères méditerranéens.',
+    matieres: [
+      ['Ciste', 'Quosentis', false],
+      ['Cyprès', 'Quosentis', false]
+    ]
+  },
+  {
+    pays: 'Portugal',
+    coords: [39.40, -8.22],
+    flyTo: [39.223637, -8.122096],
+    zoom: 6,
+    image: 'https://th.bing.com/th/id/R.c5f7e367b572c389affe0ed3b15d5213?rik=ARBjjnUrN4ZQgg&pid=ImgRaw&r=0',
+    intro: 'Eucalyptus bio des forêts portugaises.',
+    matieres: [
+      ['Eucalyptus globulus', 'Golgemma', true]
+    ]
+  },
+  {
+    pays: 'Bulgarie',
+    coords: [42.51, 27.47],
+    flyTo: [42.743518, 25.265326],
+    zoom: 6,
+    image: 'https://tse1.mm.bing.net/th/id/OIP.N4JH7HF3qMrbBJD2TjgNHQHaHa?w=1024&h=1024&rs=1&pid=ImgDetMain&o=7&rm=3',
+    intro: 'Rose Damascena et baies de genièvre.',
+    matieres: [
+      ['Baies de genièvre', 'LRD', true],
+      ['Rose Damascena', 'Golgemma', false]
+    ]
+  },
+  {
+    pays: 'Pologne',
+    coords: [52.1, 19.4],
+    flyTo: [52.1, 19.4],
+    zoom: 6,
+    image: 'https://tse1.mm.bing.net/th/id/OIP.Mckl1GkOhJRnJMEsFl_iQwAAAA?rs=1&pid=ImgDetMain&o=7&rm=3',
+    intro: 'Extraits CO2 de graines de fruits.',
+    matieres: [
+      ['Framboise graine (CO2)', 'Florihana', true]
+    ]
+  },
+  {
+    pays: 'Hongrie',
+    coords: [47.16, 19.50],
+    flyTo: [46.819361, 19.047064],
+    zoom: 6,
+    image: 'https://tse2.mm.bing.net/th/id/OIP.SJX0_0e_BZquq5gL4mCsjgHaE8?rs=1&pid=ImgDetMain&o=7&rm=3',
+    intro: 'Fenouil doux des plaines hongroises.',
+    matieres: [
+      ['Fenouil doux', 'Florihana', true]
+    ]
+  },
+  {
+    pays: 'Balkans',
+    coords: [44.0, 20.5],
+    flyTo: [44.0, 20.5],
+    zoom: 6,
+    image: null,
+    emoji: '🌿',
+    intro: 'Laurier des Balkans.',
+    matieres: [
+      ['Laurier', 'Quosentis', false]
+    ]
+  }
+];
+
+const markersParPays = {};
+matieresParPays.forEach(function (entry) {
+  const liste = entry.matieres.map(function (mp) {
+    const bio = mp[2] ? ' · 🌱 Bio' : ' · Pas bio';
+    return '<p style="margin:4px 5px; font-size:12px;">🌿 <strong>' + mp[0] + '</strong> — ' + mp[1] + bio + '</p>';
+  }).join('');
+
+  const header = entry.image
+    ? '<img src="' + entry.image + '" style="width:100px; height:100px; object-fit:cover; border-radius:8px;">'
+    : '<div style="width:100px; height:100px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:48px; background:#f4efe8;">' + (entry.emoji || '🌍') + '</div>';
+
+  const nb = entry.matieres.length;
+  const libelle = nb > 1 ? nb + ' matières premières' : '1 matière première';
+
+  const popup = `
   <div style="gap:10px; width:270px;">
     <div style="display:flex; flex-direction:row; align-items:flex-start;">
-      <img src="https://tse4.mm.bing.net/th/id/OIP.BER4vYgAaItdmAOt2M-dcQHaFA?rs=1&pid=ImgDetMain&o=7&rm=3" style="width:100px; height:100px; object-fit:cover; border-radius:8px;">
+      ${header}
       <div style="display:flex; flex-direction:column; align-items:flex-start;">
-        <h3 style="margin:5px;">Camomille Romaine</h3>
-        <p style="margin:5px; font-size:12px;">🌼 Favorise le sommeil et apaise les peaux sensibles.</p>
+        <h3 style="margin:5px;">${entry.pays}</h3>
+        <p style="margin:5px; font-size:12px;">${entry.intro}</p>
       </div>
     </div>
-    <p style="margin:5px 0; font-size:12px;">📍 Anjou, France</p>
-    <p style="margin:5px; font-size:12px;">🏭 Fournisseur : Py'still</p>
-  </div>`);
-franceAnjouMarker.on('click', function () { map.flyTo([46.603354, 1.888334], 5); });
-
-
-const franceQuercyMarker = L.marker([44.4,1.54]).addTo(map).bindPopup(`
-  <div style="gap:10px; width:270px;">
-    <div style="display:flex; flex-direction:row; align-items:flex-start;">
-      <img src="https://www.fermedelours.fr/wp-content/uploads/2021/03/lavande-fine-min.png" style="width:100px; height:100px; object-fit:cover; border-radius:8px;">
-      <div style="display:flex; flex-direction:column; align-items:flex-start;">
-        <h3 style="margin:5px;">Lavande Fine</h3>
-        <p style="margin:5px; font-size:12px;">🌿 Réduit le stress, favorise le sommeil.</p>
-      </div>
+    <div style="max-height:170px; overflow-y:auto; border-top:1px solid #eee; border-bottom:1px solid #eee; margin:6px 0; padding:4px 0;">
+      ${liste}
     </div>
-    <p style="margin:5px 0; font-size:12px;">📍 Quercy, France</p>
-    <p style="margin:5px; font-size:12px;">🏭 Fournisseur : Py'still</p>
-  </div>`);
-franceQuercyMarker.on('click', function () { map.flyTo([46.603354, 1.888334], 5); });
+    <p style="margin:5px 0; font-size:12px;">📍 ${entry.pays} — ${libelle}</p>
+  </div>`;
 
+  const marker = L.marker(entry.coords).addTo(map).bindPopup(popup);
+  marker.on('click', function () { map.flyTo(entry.flyTo, entry.zoom); });
+  markersParPays[entry.pays] = marker;
+});
 
-const franceOccitanieMarker = L.marker([43.6,3.88]).addTo(map).bindPopup(`
-  <div style="gap:10px; width:270px;">
-    <div style="display:flex; flex-direction:row; align-items:flex-start;">
-      <img src="https://tse3.mm.bing.net/th/id/OIP.J8P9wvHJQzL0xojkP8c0eQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" style="width:100px; height:100px; object-fit:cover; border-radius:8px;">
-      <div style="display:flex; flex-direction:column; align-items:flex-start;">
-        <h3 style="margin:5px;">Menthe Poivrée</h3>
-        <p style="margin:5px; font-size:12px;">🌿 Soulage les maux de tête, favorise la concentration.</p>
-      </div>
-    </div>
-    <p style="margin:5px 0; font-size:12px;">📍 Occitanie, France</p>
-    <p style="margin:5px; font-size:12px;">🏭 Fournisseur : Py'still</p>
-  </div>`);
-franceOccitanieMarker.on('click', function () { map.flyTo([46.603354, 1.888334], 5); });
-
-
-const franceHautesPyreneesMarker = L.marker([43.09,0.11]).addTo(map).bindPopup(`
-  <div style="gap:10px; width:270px;">
-    <div style="display:flex; flex-direction:row; align-items:flex-start;">
-      <img src="https://www.rustica.fr/images/shutterstock-198891434.jpg" style="width:100px; height:100px; object-fit:cover; border-radius:8px;">
-      <div style="display:flex; flex-direction:column; align-items:flex-start;">
-        <h3 style="margin:5px;">Carotte</h3>
-        <p style="margin:5px; font-size:12px;">🥕 Redonne éclat et vitalité à la peau.</p>
-      </div>
-    </div>
-    <p style="margin:5px 0; font-size:12px;">📍 Hautes-Pyrénées, France</p>
-    <p style="margin:5px; font-size:12px;">🏭 Fournisseur : Py'still</p>
-  </div>`);
-franceHautesPyreneesMarker.on('click', function () { map.flyTo([46.603354, 1.888334], 5); });
-
-
-const franceSudOuestMarker = L.marker([44.50,-0.57]).addTo(map).bindPopup(`
-  <div style="gap:10px; width:270px;">
-    <div style="display:flex; flex-direction:row; align-items:flex-start;">
-      <img src="https://th.bing.com/th/id/R.dad3def06c97a876d25842cb6ad50b22?rik=n8hbUfmKV9UOTQ&pid=ImgRaw&r=0" style="width:100px; height:100px; object-fit:cover; border-radius:8px;">
-      <div style="display:flex; flex-direction:column; align-items:flex-start;">
-        <h3 style="margin:5px;">Immortelle</h3>
-        <p style="margin:5px; font-size:12px;">🌼 Anti-âge, atténue les marques et rougeurs.</p>
-      </div>
-    </div>
-    <p style="margin:5px 0; font-size:12px;">📍 Sud-Ouest, France</p>
-    <p style="margin:5px; font-size:12px;">🏭 Fournisseur : Py'still</p>
-  </div>`);
-franceSudOuestMarker.on('click', function () { map.flyTo([46.603354, 1.888334], 5); });
-
-
-const ItalieMarker = L.marker([41.87, 12.57]).addTo(map).bindPopup(`
-  <div style="gap:10px; width:270px;">
-    <div style="display:flex; flex-direction:row; align-items:flex-start;">
-      <img src="https://minnetonkaorchards.com/wp-content/uploads/2021/06/Bergamot-Orange-Tree-640x427.jpg" style="width:100px; height:100px; object-fit:cover; border-radius:8px;">
-      <div style="display:flex; flex-direction:column; align-items:flex-start;">
-        <h3 style="margin:5px;">Bergamote</h3>
-        <p style="margin:5px; font-size:12px;">🌿 Fraîcheur en parfum et cosmétiques.</p>
-      </div>
-    </div>
-    <p style="margin:5px 0; font-size:12px;">📍 Italie</p>
-    <p style="margin:5px; font-size:12px;">🏭 Fournisseur : Florihana</p>
-  </div>`);
-ItalieMarker.on('click', function () { map.flyTo([43.828633, 11.174411], 6); });
-
-
-const EspagneMarker = L.marker([40.46, -3.74]).addTo(map).bindPopup(`
-  <div style="gap:10px; width:270px;">
-    <div style="display:flex; flex-direction:row; align-items:flex-start;">
-      <img src="https://img.cuisineaz.com/1200x675/2020/11/30/i156336-citron-vert.jpeg" style="width:100px; height:100px; object-fit:cover; border-radius:8px;">
-      <div style="display:flex; flex-direction:column; align-items:flex-start;">
-        <h3 style="margin:5px;">Citron Vert</h3>
-        <p style="margin:5px; font-size:12px;">🌿 Fraîcheur en parfum et cosmétiques.</p>
-      </div>
-    </div>
-    <p style="margin:5px 0; font-size:12px;">📍 Espagne</p>
-    <p style="margin:5px; font-size:12px;">🏭 Fournisseur : Florihana</p>
-  </div>`);
-EspagneMarker.on('click', function () { map.flyTo([40.854495, -3.869755], 6); });
-
-
-const AllemagneMarker = L.marker([51.17, 10.45]).addTo(map).bindPopup(`
-  <div style="gap:10px; width:270px;">
-    <div style="display:flex; flex-direction:row; align-items:flex-start;">
-      <img src="https://tse1.mm.bing.net/th/id/OIP.Mckl1GkOhJRnJMEsFl_iQwAAAA?rs=1&pid=ImgDetMain&o=7&rm=3" style="width:100px; height:100px; object-fit:cover; border-radius:8px;">
-      <div style="display:flex; flex-direction:column; align-items:flex-start;">
-        <h3 style="margin:5px;">Mûre graine</h3>
-        <p style="margin:5px; font-size:12px;">🌿 Extraction CO2, préserve les actifs aromatiques.</p>
-      </div>
-    </div>
-    <p style="margin:5px 0; font-size:12px;">📍 Allemagne</p>
-    <p style="margin:5px; font-size:12px;">🏭 Fournisseur : Florihana</p>
-  </div>`);
-AllemagneMarker.on('click', function () { map.flyTo([50.985804, 10.135325], 6); });
-
-
-const PortugalMarker = L.marker([39.40, -8.22]).addTo(map).bindPopup(`
-  <div style="gap:10px; width:270px;">
-    <div style="display:flex; flex-direction:row; align-items:flex-start;">
-      <img src="https://th.bing.com/th/id/R.c5f7e367b572c389affe0ed3b15d5213?rik=ARBjjnUrN4ZQgg&pid=ImgRaw&r=0" style="width:100px; height:100px; object-fit:cover; border-radius:8px;">
-      <div style="display:flex; flex-direction:column; align-items:flex-start;">
-        <h3 style="margin:5px;">Pin Maritime</h3>
-        <p style="margin:5px; font-size:12px;">🌿 Notes boisées et fraîches, aromathérapie et parfumerie.</p>
-      </div>
-    </div>
-    <p style="margin:5px 0; font-size:12px;">📍 Portugal</p>
-    <p style="margin:5px; font-size:12px;">🏭 Fournisseur : Florihana</p>
-  </div>`);
-PortugalMarker.on('click', function () { map.flyTo([39.223637, -8.122096], 6); });
-
-
-const HongrieMarker = L.marker([47.16,19.50]).addTo(map).bindPopup(`
-  <div style="gap:10px; width:270px;">
-    <div style="display:flex; flex-direction:row; align-items:flex-start;">
-      <img src="https://tse2.mm.bing.net/th/id/OIP.SJX0_0e_BZquq5gL4mCsjgHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" style="width:100px; height:100px; object-fit:cover; border-radius:8px;">
-      <div style="display:flex; flex-direction:column; align-items:flex-start;">
-        <h3 style="margin:5px;">Fenouil Doux</h3>
-        <p style="margin:5px; font-size:12px;">🌿 Notes anisées, bien-être et cosmétique.</p>
-      </div>
-    </div>
-    <p style="margin:5px 0; font-size:12px;">📍 Hongrie</p>
-    <p style="margin:5px; font-size:12px;">🏭 Fournisseur : Florihana</p>
-  </div>`);
-HongrieMarker.on('click', function () { map.flyTo([46.819361, 19.047064], 6); });
-
-
-const BulgarieMarker = L.marker([42.51,27.47]).addTo(map).bindPopup(`
-  <div style="gap:10px; width:270px;">
-    <div style="display:flex; flex-direction:row; align-items:flex-start;">
-      <img src="https://tse1.mm.bing.net/th/id/OIP.N4JH7HF3qMrbBJD2TjgNHQHaHa?w=1024&h=1024&rs=1&pid=ImgDetMain&o=7&rm=3" style="width:100px; height:100px; object-fit:cover; border-radius:8px;">
-      <div style="display:flex; flex-direction:column; align-items:flex-start;">
-        <h3 style="margin:5px;">Rose Damascena</h3>
-        <p style="margin:5px; font-size:12px;">🌹 Parfum floral élégant, prisée en parfumerie de luxe.</p>
-      </div>
-    </div>
-    <p style="margin:5px 0; font-size:12px;">📍 Bulgarie</p>
-    <p style="margin:5px; font-size:12px;">🏭 Fournisseur : Florihana</p>
-  </div>`);
-BulgarieMarker.on('click', function () { map.flyTo([42.743518, 25.265326], 6); });
 window.ingredientMarkers = {
-  lavande: franceQuercyMarker,
-  rose: BulgarieMarker,
-  immortelle: franceSudOuestMarker
+  lavande: markersParPays['France'],
+  rose: markersParPays['Bulgarie'],
+  immortelle: markersParPays['France']
 };
 
 map.on('popupclose', function () {
