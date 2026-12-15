@@ -47,7 +47,6 @@ const matieresParPays = [
   {
     pays: 'France',
     coords: [47.6, 2.4],
-    flyTo: [46.603354, 1.888334],
     zoom: 5,
     image: 'https://www.fermedelours.fr/wp-content/uploads/2021/03/lavande-fine-min.png',
     intro: 'Cœur de notre approvisionnement en huiles essentielles.',
@@ -76,7 +75,6 @@ const matieresParPays = [
   {
     pays: 'Italie',
     coords: [41.87, 12.57],
-    flyTo: [43.828633, 11.174411],
     zoom: 6,
     image: 'https://minnetonkaorchards.com/wp-content/uploads/2021/06/Bergamot-Orange-Tree-640x427.jpg',
     intro: 'Agrumes et herbes aromatiques méditerranéennes.',
@@ -91,7 +89,6 @@ const matieresParPays = [
   {
     pays: 'Espagne',
     coords: [40.46, -3.74],
-    flyTo: [40.854495, -3.869755],
     zoom: 6,
     image: 'https://img.cuisineaz.com/1200x675/2020/11/30/i156336-citron-vert.jpeg',
     intro: 'Résines et conifères méditerranéens.',
@@ -103,7 +100,6 @@ const matieresParPays = [
   {
     pays: 'Portugal',
     coords: [39.40, -8.22],
-    flyTo: [39.223637, -8.122096],
     zoom: 6,
     image: 'https://th.bing.com/th/id/R.c5f7e367b572c389affe0ed3b15d5213?rik=ARBjjnUrN4ZQgg&pid=ImgRaw&r=0',
     intro: 'Eucalyptus bio des forêts portugaises.',
@@ -114,7 +110,6 @@ const matieresParPays = [
   {
     pays: 'Bulgarie',
     coords: [42.51, 27.47],
-    flyTo: [42.743518, 25.265326],
     zoom: 6,
     image: 'https://tse1.mm.bing.net/th/id/OIP.N4JH7HF3qMrbBJD2TjgNHQHaHa?w=1024&h=1024&rs=1&pid=ImgDetMain&o=7&rm=3',
     intro: 'Rose Damascena et baies de genièvre.',
@@ -126,7 +121,6 @@ const matieresParPays = [
   {
     pays: 'Pologne',
     coords: [52.1, 19.4],
-    flyTo: [52.1, 19.4],
     zoom: 6,
     image: 'https://tse1.mm.bing.net/th/id/OIP.Mckl1GkOhJRnJMEsFl_iQwAAAA?rs=1&pid=ImgDetMain&o=7&rm=3',
     intro: 'Extraits CO2 de graines de fruits.',
@@ -137,7 +131,6 @@ const matieresParPays = [
   {
     pays: 'Hongrie',
     coords: [47.16, 19.50],
-    flyTo: [45.4, 19.40],
     zoom: 6,
     image: 'https://tse2.mm.bing.net/th/id/OIP.SJX0_0e_BZquq5gL4mCsjgHaE8?rs=1&pid=ImgDetMain&o=7&rm=3',
     intro: 'Fenouil doux des plaines hongroises.',
@@ -148,7 +141,6 @@ const matieresParPays = [
   {
     pays: 'Balkans',
     coords: [44.0, 20.5],
-    flyTo: [44.0, 20.5],
     zoom: 6,
     image: null,
     emoji: '🌿',
@@ -159,11 +151,14 @@ const matieresParPays = [
   }
 ];
 
+const logoBioSvg = '<svg width="13" height="13" viewBox="0 0 24 24" style="vertical-align:-2px;" role="img" aria-label="Agriculture biologique"><rect width="24" height="24" rx="4" fill="#3d8b37"/><path d="M12 4.5 C7.5 8 6.5 13 12 19.5 C17.5 13 16.5 8 12 4.5 Z" fill="#fff"/><circle cx="12" cy="8.2" r="1" fill="#3d8b37"/><circle cx="10.2" cy="10.6" r="1" fill="#3d8b37"/><circle cx="13.8" cy="10.6" r="1" fill="#3d8b37"/><circle cx="12" cy="12.8" r="1" fill="#3d8b37"/><circle cx="12" cy="15.4" r="1" fill="#3d8b37"/></svg>';
+
 const markersParPays = {};
 matieresParPays.forEach(function (entry) {
   const liste = entry.matieres.map(function (mp) {
-    const bio = mp[2] ? ' · 🌱 Bio' : ' · Pas bio';
-    return '<p style="margin:2px 5px; font-size:11px; line-height:1.3;">🌿 <strong>' + mp[0] + '</strong> — ' + mp[1] + bio + '</p>';
+    const logo = mp[2] ? logoBioSvg + ' ' : '';
+    const bio = mp[2] ? '' : ' · Pas bio';
+    return '<p style="margin:2px 5px; font-size:11px; line-height:1.3;">' + logo + '<strong>' + mp[0] + '</strong>' + bio + '</p>';
   }).join('');
 
   const header = entry.image
@@ -190,7 +185,13 @@ matieresParPays.forEach(function (entry) {
   </div>`;
 
   const marker = L.marker(entry.coords).addTo(map).bindPopup(popup, { maxWidth: 460, autoPan: true, autoPanPadding: L.point ? L.point(40, 40) : [40, 40] });
-  marker.on('click', function () { map.flyTo(entry.flyTo, entry.zoom); });
+  marker.on('click', function () {
+    map.flyTo(entry.coords, entry.zoom);
+    map.once('moveend', function () {
+      const popupEl = marker.getPopup() && marker.getPopup().getElement();
+      if (popupEl) map.panBy([0, -popupEl.offsetHeight / 2]);
+    });
+  });
   markersParPays[entry.pays] = marker;
 });
 
