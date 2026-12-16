@@ -34,10 +34,9 @@ h1, h2, h3 {
   font-size: 18px;
   color: #b1c04a;
   text-transform: uppercase;
-  opacity: 0;
-  letter-spacing: 1px;
-  transform: translateY(10px) scale(0.95);
-  animation: revealTag 1s ease forwards;
+  opacity: 1;
+  letter-spacing: 3px;
+  animation: revealTag 1s ease backwards;
 }
 
 .accueil-tag-underline {
@@ -45,10 +44,10 @@ h1, h2, h3 {
   left: 50%;
   bottom: -6px;
   height: 1px;
-  width: 0;
+  width: 140%;
   background: linear-gradient(90deg, transparent, #b1c04a, #f2bb16, #b1c04a, transparent);
   transform: translateX(-50%);
-  animation: underlineGrow 2s ease-in-out 1s forwards, underlineFade 2s ease-in-out 3s infinite;
+  animation: underlineGrow 2s ease-in-out 1s backwards, underlineFade 2s ease-in-out 3s infinite;
 }
 
 @keyframes revealTag {

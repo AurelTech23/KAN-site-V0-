@@ -43,8 +43,8 @@ function replayAccueilTag() {
   txt.style.animation = 'none';
   line.style.animation = 'none';
   void txt.offsetWidth;
-  txt.style.animation = 'revealTag 1s ease forwards';
-  line.style.animation = 'underlineGrow 2s ease-in-out 1s forwards, underlineFade 2s ease-in-out 3s infinite';
+  txt.style.animation = '';
+  line.style.animation = '';
 }
 
 
