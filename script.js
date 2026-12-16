@@ -168,7 +168,7 @@ const drapeaux = {
 matieresParPays.forEach(function (entry) {
   const nb = entry.matieres.length;
   const libelle = nb > 1 ? nb + ' matières premières' : '1 matière première';
-  const colonnes = nb > 8 ? 3 : 2;
+  const colonnes = nb > 8 ? 3 : nb > 2 ? 2 : 1;
 
   const taille = nb <= 2 ? 12 : 11;
   const liste = '<ul style="margin:0; padding-left:18px; column-count:' + colonnes + '; column-gap:10px;">' +
@@ -176,7 +176,7 @@ matieresParPays.forEach(function (entry) {
       const logo = mp[2]
         ? logoBioImg
         : '<span style="display:inline-block; width:13px;"></span>';
-      return '<li style="display:flex; align-items:center; gap:5px; margin:3px 0; font-size:' + taille + 'px; line-height:1.35; font-weight:600;">' + logo + '<span>' + mp[0] + '</span></li>';
+      return '<li style="display:flex; align-items:center; gap:5px; min-height:18px; margin:3px 0; font-size:' + taille + 'px; line-height:1.35; font-weight:600;">' + logo + '<span>' + mp[0] + '</span></li>';
     }).join('') + '</ul>';
 
   const slug = entry.pays.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); // ex. "Balkans" -> "balkans"
