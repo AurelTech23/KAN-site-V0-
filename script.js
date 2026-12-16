@@ -155,21 +155,33 @@ const logoBioSrc = '/src/Agriculture%20biologique.jfif';
 const logoBioImg = '<img src="' + logoBioSrc + '" alt="Agriculture biologique" style="height:13px; width:auto; vertical-align:-2px;">';
 
 const markersParPays = {};
+const drapeaux = {
+  'France': '🇫🇷',
+  'Italie': '🇮🇹',
+  'Espagne': '🇪🇸',
+  'Portugal': '🇵🇹',
+  'Bulgarie': '🇧🇬',
+  'Pologne': '🇵🇱',
+  'Hongrie': '🇭🇺',
+  'Balkans': '🌍'
+};
+
 matieresParPays.forEach(function (entry) {
-  const liste = entry.matieres.map(function (mp) {
-    const logo = mp[2] ? logoBioImg + ' ' : '';
-    return '<p style="margin:2px 5px; font-size:11px; line-height:1.3;">' + logo + '<strong>' + mp[0] + '</strong></p>';
-  }).join('');
+  const nb = entry.matieres.length;
+  const libelle = nb > 1 ? nb + ' matières premières' : '1 matière première';
+  const colonnes = nb > 8 ? 3 : 2;
+
+  const liste = '<ul style="margin:0; padding-left:16px; column-count:' + colonnes + '; column-gap:10px;">' +
+    entry.matieres.map(function (mp) {
+      const logo = mp[2] ? logoBioImg + ' ' : '';
+      return '<li style="margin:2px 0; font-size:11px; line-height:1.3; font-weight:400;">' + logo + mp[0] + '</li>';
+    }).join('') + '</ul>';
 
   const slug = entry.pays.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); // ex. "Balkans" -> "balkans"
   const imageLocale = '/src/carte/' + slug + '.jpg';
   const header = entry.image
     ? '<img src="' + imageLocale + '" onerror="this.onerror=null;this.src=\'' + entry.image + '\';" style="width:80px; height:80px; object-fit:cover; border-radius:8px;">'
     : '<div style="width:80px; height:80px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:40px; background:#f4efe8;">' + (entry.emoji || '🌍') + '</div>';
-
-  const nb = entry.matieres.length;
-  const libelle = nb > 1 ? nb + ' matières premières' : '1 matière première';
-  const colonnes = nb > 8 ? 3 : 2;
 
   const popup = `
   <div style="gap:10px; width:420px;">
@@ -180,10 +192,10 @@ matieresParPays.forEach(function (entry) {
         <p style="margin:5px; font-size:12px;">${entry.intro}</p>
       </div>
     </div>
-    <div style="column-count:${colonnes}; column-gap:10px; border-top:1px solid #eee; border-bottom:1px solid #eee; margin:6px 0; padding:4px 0;">
+    <div style="border-top:1px solid #eee; border-bottom:1px solid #eee; margin:6px 0; padding:4px 0;">
       ${liste}
     </div>
-    <p style="margin:5px 0; font-size:12px;">📍 ${entry.pays} — ${libelle}</p>
+    <p style="margin:5px 0; font-size:12px;">${drapeaux[entry.pays] || '📍'} ${entry.pays} — ${libelle}</p>
     <div style="display:flex; justify-content:flex-end; align-items:center; gap:5px; margin-top:4px;">
       <img src="${logoBioSrc}" alt="Agriculture biologique" style="height:14px; width:auto;">
       <span style="font-size:10px; color:#888;">Agriculture biologique</span>
