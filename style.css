@@ -929,7 +929,7 @@ h1{
 /* ===== Popups de la carte sur mobile ===== */
 @media (max-width: 600px) {
   .leaflet-popup-content-wrapper { max-width: 80vw !important; }
-  .leaflet-popup-content { margin: 6px 8px; }
+  .leaflet-popup-content { margin: 6px 8px; max-height: 55vh; overflow-y: auto; }
   .leaflet-popup-content > div { width: auto !important; max-width: 72vw; }
   .leaflet-popup-content ul { column-count: 1 !important; }
   .leaflet-popup-content li { font-size: 12px !important; }
