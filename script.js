@@ -19,7 +19,7 @@ window.showPage = function(pageId) {
     page.classList.remove('active');
   });
   document.getElementById(pageId).classList.add('active');
-  setTimeout(function() { window.scrollTo(0, 0); }, 0);
+  setTimeout(function() { window.scrollTo(0, 0); }, 50);
 
   if (pageId === 'page1') {
     setTimeout(() => map.invalidateSize(), 100);
@@ -468,7 +468,7 @@ window.showPage = function(pageId) {
     page.classList.remove('active');
   });
   document.getElementById(pageId).classList.add('active');
-  setTimeout(function() { window.scrollTo(0, 0); }, 0);
+  setTimeout(function() { window.scrollTo(0, 0); }, 50);
 
   if (pageId === 'page1') {
     setTimeout(() => map.invalidateSize(), 100);
