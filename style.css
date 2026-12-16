@@ -915,3 +915,6 @@ h1{
 }
 .legal-contenu ul { padding-left: 20px; }
 .legal-contenu a { color: #b1c04a; }
+
+/* Contrôles Leaflet (zoom, plein écran) derrière le bordereau sticky */
+.leaflet-top, .leaflet-bottom { z-index: 500; }
