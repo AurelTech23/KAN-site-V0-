@@ -928,10 +928,12 @@ h1{
 
 /* ===== Popups de la carte sur mobile ===== */
 @media (max-width: 600px) {
-  .leaflet-popup-content-wrapper { max-width: 88vw !important; }
-  .leaflet-popup-content { margin: 8px 10px; }
-  .leaflet-popup-content > div { width: auto !important; max-width: 80vw; }
+  .leaflet-popup-content-wrapper { max-width: 80vw !important; }
+  .leaflet-popup-content { margin: 6px 8px; }
+  .leaflet-popup-content > div { width: auto !important; max-width: 72vw; }
   .leaflet-popup-content ul { column-count: 1 !important; }
-  .leaflet-popup-content img[style*="width:80px"] { width: 60px !important; height: 60px !important; }
-  #map { height: 70vh; }
+  .leaflet-popup-content li { font-size: 12px !important; }
+  .leaflet-popup-content h3 { font-size: 1.1em !important; }
+  .leaflet-popup-content img[style*="width:80px"] { width: 50px !important; height: 50px !important; }
+  #map { height: 65vh; }
 }
