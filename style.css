@@ -226,7 +226,7 @@ h1, h2, h3 {
 .entete {
   position: sticky;
   top: 0;
-  z-index: 1000;
+  z-index: 2000;
   height: 55px;
   display: flex;
   justify-content: space-between;
