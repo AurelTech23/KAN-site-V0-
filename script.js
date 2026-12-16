@@ -151,7 +151,7 @@ const matieresParPays = [
 ];
 
 const logoBioSrc = '/src/Agriculture%20biologique.jfif';
-const logoBioImg = '<img src="' + logoBioSrc + '" alt="Agriculture biologique" style="height:13px; width:auto; vertical-align:-2px; margin-right:4px;">';
+const logoBioImg = '<img src="' + logoBioSrc + '" alt="Agriculture biologique" style="height:13px; width:auto; vertical-align:-2px; margin-right:7px;">';
 
 const markersParPays = {};
 const drapeaux = {
@@ -173,7 +173,7 @@ matieresParPays.forEach(function (entry) {
   const taille = nb <= 2 ? 12 : 11;
   const liste = '<ul style="margin:0; padding-left:18px; column-count:' + colonnes + '; column-gap:10px;">' +
     entry.matieres.map(function (mp) {
-      const icone = '<span style="display:inline-block; width:19px; text-align:left;">' + (mp[2] ? logoBioImg : '') + '</span>';
+      const icone = '<span style="display:inline-block; width:22px; text-align:left;">' + (mp[2] ? logoBioImg : '') + '</span>';
       return '<li style="margin:3px 0; font-size:' + taille + 'px; line-height:1.35; font-weight:600;">' + icone + mp[0] + '</li>';
     }).join('') + '</ul>';
 
