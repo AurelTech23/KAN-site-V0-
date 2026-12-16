@@ -151,18 +151,18 @@ const matieresParPays = [
 ];
 
 const logoBioSrc = '/src/Agriculture%20biologique.jfif';
-const logoBioImg = '<img src="' + logoBioSrc + '" alt="Agriculture biologique" style="height:13px; width:auto; vertical-align:-2px;">';
+const logoBioImg = '<img src="' + logoBioSrc + '" alt="Agriculture biologique" style="height:13px; width:auto; flex:0 0 auto;">';
 
 const markersParPays = {};
 const drapeaux = {
-  'France': '🇫🇷',
-  'Italie': '🇮🇹',
-  'Espagne': '🇪🇸',
-  'Portugal': '🇵🇹',
-  'Bulgarie': '🇧🇬',
-  'Pologne': '🇵🇱',
-  'Hongrie': '🇭🇺',
-  'Balkans': '🌍'
+  'France': { code: 'fr', emoji: '🇫🇷' },
+  'Italie': { code: 'it', emoji: '🇮🇹' },
+  'Espagne': { code: 'es', emoji: '🇪🇸' },
+  'Portugal': { code: 'pt', emoji: '🇵🇹' },
+  'Bulgarie': { code: 'bg', emoji: '🇧🇬' },
+  'Pologne': { code: 'pl', emoji: '🇵🇱' },
+  'Hongrie': { code: 'hu', emoji: '🇭🇺' },
+  'Balkans': { code: null, emoji: '🌍' }
 };
 
 matieresParPays.forEach(function (entry) {
@@ -172,8 +172,10 @@ matieresParPays.forEach(function (entry) {
 
   const liste = '<ul style="margin:0; padding-left:16px; column-count:' + colonnes + '; column-gap:10px;">' +
     entry.matieres.map(function (mp) {
-      const logo = mp[2] ? logoBioImg + ' ' : '';
-      return '<li style="margin:2px 0; font-size:11px; line-height:1.3; font-weight:400;">' + logo + mp[0] + '</li>';
+      const logo = mp[2]
+        ? logoBioImg
+        : '<span style="display:inline-block; width:13px;"></span>';
+      return '<li style="display:flex; align-items:center; gap:4px; margin:2px 0; font-size:11px; line-height:1.3; font-weight:400;">' + logo + '<span>' + mp[0] + '</span></li>';
     }).join('') + '</ul>';
 
   const slug = entry.pays.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); // ex. "Balkans" -> "balkans"
@@ -181,6 +183,11 @@ matieresParPays.forEach(function (entry) {
   const header = entry.image
     ? '<img src="' + imageLocale + '" onerror="this.onerror=null;this.src=\'' + entry.image + '\';" style="width:80px; height:80px; object-fit:cover; border-radius:8px;">'
     : '<div style="width:80px; height:80px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:40px; background:#f4efe8;">' + (entry.emoji || '🌍') + '</div>';
+
+const d = drapeaux[entry.pays] || { code: null, emoji: '📍' };
+  const flag = d.code
+    ? '<img src="/src/flags/' + d.code + '.png" alt="' + entry.pays + '" style="height:14px; width:auto; vertical-align:-2px;" onerror="this.outerHTML=\'' + d.emoji + '\';">'
+    : d.emoji;
 
   const popup = `
   <div style="gap:10px; width:420px;">
@@ -194,7 +201,7 @@ matieresParPays.forEach(function (entry) {
     <div style="border-top:1px solid #eee; border-bottom:1px solid #eee; margin:6px 0; padding:4px 0;">
       ${liste}
     </div>
-    <p style="margin:5px 0; font-size:12px;">${drapeaux[entry.pays] || '📍'} ${entry.pays} — ${libelle}</p>
+    <p style="margin:5px 0; font-size:12px;">${flag} ${entry.pays} — ${libelle}</p>
     <div style="display:flex; justify-content:flex-end; align-items:center; gap:5px; margin-top:4px;">
       <img src="${logoBioSrc}" alt="Agriculture biologique" style="height:14px; width:auto;">
       <span style="font-size:10px; color:#888;">Agriculture biologique</span>
