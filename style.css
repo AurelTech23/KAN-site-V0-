@@ -925,3 +925,13 @@ h1{
 
 /* Contrôles Leaflet (zoom, plein écran) derrière le bordereau sticky */
 .leaflet-top, .leaflet-bottom { z-index: 500; }
+
+/* ===== Popups de la carte sur mobile ===== */
+@media (max-width: 600px) {
+  .leaflet-popup-content-wrapper { max-width: 88vw !important; }
+  .leaflet-popup-content { margin: 8px 10px; }
+  .leaflet-popup-content > div { width: auto !important; max-width: 80vw; }
+  .leaflet-popup-content ul { column-count: 1 !important; }
+  .leaflet-popup-content img[style*="width:80px"] { width: 60px !important; height: 60px !important; }
+  #map { height: 70vh; }
+}
