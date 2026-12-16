@@ -161,8 +161,10 @@ matieresParPays.forEach(function (entry) {
     return '<p style="margin:2px 5px; font-size:11px; line-height:1.3;">' + logo + '<strong>' + mp[0] + '</strong></p>';
   }).join('');
 
+  const slug = entry.pays.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); // ex. "Balkans" -> "balkans"
+  const imageLocale = '/src/carte/' + slug + '.jpg';
   const header = entry.image
-    ? '<img src="' + entry.image + '" style="width:80px; height:80px; object-fit:cover; border-radius:8px;">'
+    ? '<img src="' + imageLocale + '" onerror="this.onerror=null;this.src=\'' + entry.image + '\';" style="width:80px; height:80px; object-fit:cover; border-radius:8px;">'
     : '<div style="width:80px; height:80px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:40px; background:#f4efe8;">' + (entry.emoji || '🌍') + '</div>';
 
   const nb = entry.matieres.length;
