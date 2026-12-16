@@ -30,6 +30,12 @@ function replayAccueilTag() {
   line.style.animation = 'none';
   void txt.offsetWidth;
   txt.style.animation = 'revealTag 1s ease forwards';
+  const img = document.querySelector('.accueil-parfum-img');
+  if (img) {
+    img.style.animation = 'none';
+    void img.offsetWidth;
+    img.style.animation = '';
+  }
   line.style.animation = 'underlineGrow 2s ease-in-out 1s forwards, underlineFade 2s ease-in-out 3s infinite';
 }
 
