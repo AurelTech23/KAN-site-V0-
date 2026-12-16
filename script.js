@@ -1,6 +1,7 @@
 
 
 // Changement de page
+if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
 // Parallaxe : l'image du parfum monte quand on descend la page d'accueil
 const parfumWrap = document.querySelector('.accueil-parfum-wrap');
 const sousImgWrap = document.querySelector('.accueil-sous-img');
@@ -19,7 +20,9 @@ window.showPage = function(pageId) {
     page.classList.remove('active');
   });
   document.getElementById(pageId).classList.add('active');
+  window.scrollTo(0, 0);
   setTimeout(function() { window.scrollTo(0, 0); }, 50);
+  setTimeout(function() { window.scrollTo(0, 0); }, 200);
 
   if (pageId === 'page1') {
     setTimeout(() => map.invalidateSize(), 100);
@@ -468,7 +471,9 @@ window.showPage = function(pageId) {
     page.classList.remove('active');
   });
   document.getElementById(pageId).classList.add('active');
+  window.scrollTo(0, 0);
   setTimeout(function() { window.scrollTo(0, 0); }, 50);
+  setTimeout(function() { window.scrollTo(0, 0); }, 200);
 
   if (pageId === 'page1') {
     setTimeout(() => map.invalidateSize(), 100);
