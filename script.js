@@ -3,10 +3,14 @@
 // Changement de page
 // Parallaxe : l'image du parfum monte quand on descend la page d'accueil
 const parfumWrap = document.querySelector('.accueil-parfum-wrap');
+const sousImgWrap = document.querySelector('.accueil-sous-img');
 window.addEventListener('scroll', function() {
   const page0 = document.getElementById('page0');
   if (parfumWrap && page0 && page0.classList.contains('active')) {
     parfumWrap.style.transform = 'translateY(' + (-window.scrollY * 0.5) + 'px)';
+    if (sousImgWrap) {
+      sousImgWrap.style.transform = 'translateY(' + (-window.scrollY * 0.3) + 'px)';
+    }
   }
 }, { passive: true });
 

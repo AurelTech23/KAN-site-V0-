@@ -99,6 +99,10 @@ h1, h2, h3 {
   opacity: 0.9;
 }
 
+.accueil-sous-img {
+  will-change: transform;
+}
+
 .accueil-parfum-wrap {
   width: 100%;
   will-change: transform;
@@ -135,7 +139,7 @@ h1, h2, h3 {
 .accueil-subtitle {
   color: rgba(255,255,255,0.5);
   font-style: italic;
-  font-size: 0.95em;
+  font-size: 1.25em;
   margin: 0;
 }
 
@@ -143,9 +147,9 @@ h1, h2, h3 {
   background: transparent;
   border: 1.5px solid #f2bb16;
   color: #f2bb16;
-  padding: 12px 32px;
+  padding: 14px 36px;
   border-radius: 30px;
-  font-size: 15px;
+  font-size: 18px;
   font-family: 'Montserrat', sans-serif;
   cursor: pointer;
   letter-spacing: 0.5px;
@@ -159,7 +163,7 @@ h1, h2, h3 {
 
 .accueil-scroll {
   color: rgba(255,255,255,0.3);
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 2px;
   animation: bounce 2s infinite;
 }
@@ -203,9 +207,9 @@ h1, h2, h3 {
   background: #b1c04a;
   color: white;
   border: none;
-  padding: 12px 32px;
+  padding: 14px 36px;
   border-radius: 30px;
-  font-size: 15px;
+  font-size: 18px;
   font-family: 'Montserrat', sans-serif;
   cursor: pointer;
   transition: all 0.3s ease;
