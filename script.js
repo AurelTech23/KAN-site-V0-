@@ -151,7 +151,7 @@ const matieresParPays = [
 ];
 
 const logoBioSrc = '/src/Agriculture%20biologique.jfif';
-const logoBioImg = '<img src="' + logoBioSrc + '" alt="Agriculture biologique" style="height:13px; width:auto; flex:0 0 auto;">';
+const logoBioImg = '<img src="' + logoBioSrc + '" alt="Agriculture biologique" style="height:13px; width:auto; vertical-align:middle; margin-right:4px;">';
 
 const markersParPays = {};
 const drapeaux = {
@@ -175,8 +175,8 @@ matieresParPays.forEach(function (entry) {
     entry.matieres.map(function (mp) {
       const logo = mp[2]
         ? logoBioImg
-        : '<span style="display:inline-block; width:13px;"></span>';
-      return '<li style="display:flex; align-items:center; gap:5px; min-height:18px; margin:3px 0; font-size:' + taille + 'px; line-height:1.35; font-weight:600;">' + logo + '<span>' + mp[0] + '</span></li>';
+        : '<span style="display:inline-block; width:13px; margin-right:4px;"></span>';
+      return '<li style="margin:3px 0; font-size:' + taille + 'px; line-height:1.35; font-weight:600;">' + logo + mp[0] + '</li>';
     }).join('') + '</ul>';
 
   const slug = entry.pays.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); // ex. "Balkans" -> "balkans"
