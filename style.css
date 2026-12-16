@@ -9,7 +9,7 @@ h1, h2, h3 {
 }
 
 .accueil-hero {
-  min-height: 85vh;
+  min-height: 68vh;
   background: linear-gradient(160deg, #1a1a1a 0%, #2e2e1a 100%);
   display: flex;
   flex-direction: column;
@@ -139,7 +139,7 @@ h1, h2, h3 {
 .accueil-subtitle {
   color: rgba(255,255,255,0.5);
   font-style: italic;
-  font-size: 1.25em;
+  font-size: 0.95em;
   margin: 0;
 }
 
@@ -147,9 +147,9 @@ h1, h2, h3 {
   background: transparent;
   border: 1.5px solid #f2bb16;
   color: #f2bb16;
-  padding: 14px 36px;
+  padding: 12px 32px;
   border-radius: 30px;
-  font-size: 18px;
+  font-size: 15px;
   font-family: 'Montserrat', sans-serif;
   cursor: pointer;
   letter-spacing: 0.5px;
@@ -163,7 +163,7 @@ h1, h2, h3 {
 
 .accueil-scroll {
   color: rgba(255,255,255,0.3);
-  font-size: 14px;
+  font-size: 12px;
   letter-spacing: 2px;
   animation: bounce 2s infinite;
 }
@@ -207,9 +207,9 @@ h1, h2, h3 {
   background: #b1c04a;
   color: white;
   border: none;
-  padding: 14px 36px;
+  padding: 12px 32px;
   border-radius: 30px;
-  font-size: 18px;
+  font-size: 15px;
   font-family: 'Montserrat', sans-serif;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -760,7 +760,7 @@ h1{
   }
   .menu button { font-size: 13px; padding: 7px 10px; }
 
-  .accueil-hero { min-height: 75vh; padding: 40px 16px; }
+  .accueil-hero { min-height: 60vh; padding: 40px 16px; }
   .accueil-carte { padding: 40px 20px; }
   .monimage3 { width: 100%; max-width: 300px; height: auto; }
 
