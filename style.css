@@ -100,6 +100,10 @@ h1, h2, h3 {
 }
 
 .accueil-sous-img {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
   will-change: transform;
 }
 
@@ -139,7 +143,7 @@ h1, h2, h3 {
 .accueil-subtitle {
   color: rgba(255,255,255,0.5);
   font-style: italic;
-  font-size: 0.95em;
+  font-size: 1.15em;
   margin: 0;
 }
 
@@ -147,9 +151,9 @@ h1, h2, h3 {
   background: transparent;
   border: 1.5px solid #f2bb16;
   color: #f2bb16;
-  padding: 12px 32px;
+  padding: 13px 34px;
   border-radius: 30px;
-  font-size: 15px;
+  font-size: 17px;
   font-family: 'Montserrat', sans-serif;
   cursor: pointer;
   letter-spacing: 0.5px;
@@ -207,9 +211,9 @@ h1, h2, h3 {
   background: #b1c04a;
   color: white;
   border: none;
-  padding: 12px 32px;
+  padding: 13px 34px;
   border-radius: 30px;
-  font-size: 15px;
+  font-size: 17px;
   font-family: 'Montserrat', sans-serif;
   cursor: pointer;
   transition: all 0.3s ease;
