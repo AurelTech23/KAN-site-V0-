@@ -6,7 +6,7 @@ const parfumWrap = document.querySelector('.accueil-parfum-wrap');
 window.addEventListener('scroll', function() {
   const page0 = document.getElementById('page0');
   if (parfumWrap && page0 && page0.classList.contains('active')) {
-    parfumWrap.style.transform = 'translateY(' + (-window.scrollY * 0.25) + 'px)';
+    parfumWrap.style.transform = 'translateY(' + (-window.scrollY * 0.5) + 'px)';
   }
 }, { passive: true });
 
