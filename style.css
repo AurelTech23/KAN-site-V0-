@@ -117,7 +117,9 @@ h1, h2, h3 {
 }
 
 .accueil-parfum-img {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  max-height: 42vh;
   height: auto;
   display: block;
   object-fit: contain;
