@@ -142,7 +142,7 @@ const matieresParPays = [
     pays: 'Balkans',
     coords: [44.0, 20.5],
     zoom: 6,
-    image: null,
+    image: '/src/carte/balkans.jpg',
     intro: 'Laurier des Balkans.',
     matieres: [
       ['Laurier', 'Quosentis', false]
@@ -180,9 +180,13 @@ matieresParPays.forEach(function (entry) {
 
   const slug = entry.pays.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); // ex. "Balkans" -> "balkans"
   const imageLocale = '/src/carte/' + slug + '.jpg';
+  const emojiHeader = (entry.emoji || '🌍');
+  const onerr = entry.image.indexOf('http') === 0
+    ? "this.onerror=null;this.src='" + entry.image + "';"
+    : "this.outerHTML='<span style=&quot;font-size:40px;&quot;>" + emojiHeader + "</span>';";
   const header = entry.image
-    ? '<img src="' + imageLocale + '" onerror="this.onerror=null;this.src=\'' + entry.image + '\';" style="width:80px; height:80px; object-fit:cover; border-radius:8px;">'
-    : '<div style="width:80px; height:80px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:40px; background:#f4efe8;">' + (entry.emoji || '🌍') + '</div>';
+    ? '<img src="' + imageLocale + '" onerror="' + onerr + '" style="width:80px; height:80px; object-fit:cover; border-radius:8px;">'
+    : '<div style="width:80px; height:80px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:40px; background:#f4efe8;">' + emojiHeader + '</div>';
 
 const d = drapeaux[entry.pays] || { code: null, emoji: '📍' };
   const flag = d.code
