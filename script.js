@@ -170,12 +170,13 @@ matieresParPays.forEach(function (entry) {
   const libelle = nb > 1 ? nb + ' matières premières' : '1 matière première';
   const colonnes = nb > 8 ? 3 : 2;
 
-  const liste = '<ul style="margin:0; padding-left:16px; column-count:' + colonnes + '; column-gap:10px;">' +
+  const taille = nb <= 2 ? 12 : 11;
+  const liste = '<ul style="margin:0; padding-left:18px; column-count:' + colonnes + '; column-gap:10px;">' +
     entry.matieres.map(function (mp) {
       const logo = mp[2]
         ? logoBioImg
         : '<span style="display:inline-block; width:13px;"></span>';
-      return '<li style="display:flex; align-items:center; gap:4px; margin:2px 0; font-size:11px; line-height:1.3; font-weight:400;">' + logo + '<span>' + mp[0] + '</span></li>';
+      return '<li style="display:flex; align-items:center; gap:5px; margin:3px 0; font-size:' + taille + 'px; line-height:1.35; font-weight:600;">' + logo + '<span>' + mp[0] + '</span></li>';
     }).join('') + '</ul>';
 
   const slug = entry.pays.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); // ex. "Balkans" -> "balkans"
@@ -193,8 +194,10 @@ const d = drapeaux[entry.pays] || { code: null, emoji: '📍' };
     ? '<img src="/src/flags/' + d.code + '.png" alt="' + entry.pays + '" style="height:14px; width:auto; vertical-align:-2px;" onerror="this.outerHTML=\'' + d.emoji + '\';">'
     : d.emoji;
 
+  const largeur = nb > 8 ? 420 : nb > 2 ? 380 : 300;
+
   const popup = `
-  <div style="gap:10px; width:420px;">
+  <div style="gap:10px; width:${largeur}px;">
     <div style="display:flex; flex-direction:row; align-items:flex-start;">
       ${header}
       <div style="display:flex; flex-direction:column; align-items:flex-start;">
