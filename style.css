@@ -891,3 +891,259 @@ h1{
 }
 .legal-contenu ul { padding-left: 20px; }
 .legal-contenu a { color: #b1c04a; }
+
+/* ============================================================
+   THÈME BOUTIQUE DE PARFUM — surcouche (branche vibe/boutique-parfum)
+   Palette : noir chaud, or champagne, ivoire
+   ============================================================ */
+:root {
+  --noir: #171310;
+  --noir-2: #241d15;
+  --or: #c9a227;
+  --or-clair: #e6c766;
+  --or-fonce: #8a6d1f;
+  --ivoire: #f7f2e9;
+  --ivoire-2: #fbf7ee;
+  --texte: #3a332a;
+  --gris: #8a8175;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ivoire);
+  color: var(--texte);
+}
+
+/* --- En-tête --- */
+.entete {
+  height: 60px;
+  background: linear-gradient(135deg, var(--noir) 0%, var(--noir-2) 100%);
+  border-bottom: 1px solid rgba(201, 162, 39, 0.35);
+  box-shadow: 0 4px 18px rgba(23, 19, 16, 0.25);
+}
+
+.menu button {
+  border: 1.5px solid rgba(201, 162, 39, 0.7);
+  color: var(--or-clair);
+  background: transparent;
+  border-radius: 20px;
+  padding: 7px 14px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.menu button:hover {
+  background: var(--or);
+  border-color: var(--or);
+  color: var(--noir);
+  box-shadow: 0 0 14px rgba(201, 162, 39, 0.45);
+}
+
+/* --- Héros accueil --- */
+.accueil-hero {
+  background: radial-gradient(1200px 620px at 50% -10%, #2c2314 0%, var(--noir) 55%, #100d0a 100%);
+}
+
+.accueil-tag { color: var(--or-clair); }
+
+.accueil-tag-underline {
+  background: linear-gradient(90deg, transparent, var(--or), var(--or-clair), var(--or), transparent);
+}
+
+.accueil-parfum-img {
+  animation: arriveeParfum 2s ease-out forwards, flottement 6s ease-in-out 2.2s infinite;
+}
+
+@keyframes flottement {
+  0%, 100% { transform: scale(1) translateY(0); }
+  50% { transform: scale(1) translateY(-8px); }
+}
+
+.accueil-parfum-img:hover { filter: brightness(1.06) saturate(1.05); }
+
+.accueil-subtitle {
+  color: rgba(233, 226, 213, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 0.8em;
+}
+
+.accueil-btn-parfum {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid var(--or);
+  color: var(--or-clair);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.accueil-btn-parfum::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  animation: shimmer 3.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 55% { left: -60%; }
+  100% { left: 130%; }
+}
+
+.accueil-btn-parfum:hover {
+  background: var(--or);
+  color: var(--noir);
+  box-shadow: 0 0 22px rgba(201, 162, 39, 0.55);
+}
+
+.accueil-scroll { color: rgba(233, 226, 213, 0.35); }
+
+.accueil-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--or), transparent);
+}
+
+/* --- Section carte accueil --- */
+.accueil-carte { background: linear-gradient(160deg, var(--ivoire-2) 0%, #f1e9da 100%); }
+.accueil-carte h2 { color: var(--or-fonce); }
+.accueil-carte p { color: var(--gris); }
+
+.accueil-btn-carte {
+  background: transparent;
+  border: 1.5px solid var(--or);
+  color: var(--or-fonce);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.accueil-btn-carte:hover {
+  background: var(--or);
+  color: var(--noir);
+  box-shadow: 0 6px 18px rgba(201, 162, 39, 0.4);
+}
+
+/* --- Pages intérieures --- */
+.page.active { animation: pageFade 0.45s ease; }
+
+@keyframes pageFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#page1, #page2, #page3, #page4 {
+  background: linear-gradient(160deg, var(--ivoire-2) 0%, #f3ecdf 60%);
+}
+
+h1 { color: var(--or-fonce); }
+
+h1::first-letter { color: var(--or); }
+
+.apropos-hero h1, #page3 h1, .legal h1 {
+  border-left: 5px solid var(--or);
+}
+
+.page1-intro, .apropos-intro, .apropos-conclusion { color: #6b6355; }
+
+.page1-stats { gap: 60px; }
+.stat-nombre { color: var(--or); font-family: 'Playfair Display', serif; }
+.stat-label { color: var(--gris); }
+
+#map {
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  box-shadow: 0 16px 44px rgba(23, 19, 16, 0.18);
+}
+
+/* --- Popups Leaflet --- */
+.leaflet-popup-content-wrapper {
+  background: var(--ivoire-2);
+  color: var(--texte);
+  border-radius: 14px;
+  border: 1px solid rgba(201, 162, 39, 0.5);
+  box-shadow: 0 14px 34px rgba(23, 19, 16, 0.3);
+}
+
+.leaflet-popup-content { font-family: 'Montserrat', sans-serif; }
+.leaflet-popup-content h3 { color: var(--or-fonce); }
+.leaflet-popup-tip { background: var(--ivoire-2); border: 1px solid rgba(201, 162, 39, 0.5); }
+.leaflet-popup-close-button { color: var(--or) !important; }
+
+/* --- Boutons --- */
+#bouton2, .kan-form button, .parfum-btn-acheter {
+  background: linear-gradient(135deg, var(--or) 0%, var(--or-clair) 100%);
+  color: var(--noir);
+  font-weight: 600;
+  letter-spacing: 1px;
+  box-shadow: 0 6px 16px rgba(201, 162, 39, 0.35);
+}
+
+#bouton2:hover, .kan-form button:hover, .parfum-btn-acheter:hover {
+  background: var(--or-fonce);
+  color: var(--ivoire);
+}
+
+/* --- Page parfums --- */
+.parfum-carte {
+  border: 1px solid rgba(201, 162, 39, 0.25);
+  box-shadow: 0 10px 28px rgba(23, 19, 16, 0.1);
+}
+
+.parfum-carte:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 44px rgba(201, 162, 39, 0.28);
+}
+
+.parfum-badge {
+  background: linear-gradient(135deg, var(--or), var(--or-clair));
+  color: var(--noir);
+}
+
+.parfum-infos h2, .parfum-titre-prix h2 { color: var(--or-fonce); }
+.parfum-infos h2::after { background: linear-gradient(90deg, var(--or), var(--or-clair)); }
+
+.note {
+  background: #f3ecdf;
+  color: var(--or-fonce);
+  border: 1px solid rgba(201, 162, 39, 0.6);
+}
+
+.note:hover { background: var(--or); color: var(--noir); }
+
+/* --- À propos --- */
+.apropos-citation {
+  background: linear-gradient(135deg, var(--or) 0%, var(--or-clair) 100%);
+  color: var(--noir);
+  box-shadow: 0 10px 24px rgba(201, 162, 39, 0.3);
+}
+
+.apropos-carte { border: 1px solid rgba(201, 162, 39, 0.25); box-shadow: 0 6px 18px rgba(23, 19, 16, 0.08); }
+.apropos-carte:hover { box-shadow: 0 12px 30px rgba(201, 162, 39, 0.22); }
+.apropos-carte-header h2, .apropos-fleche { color: var(--or-fonce); }
+
+/* --- Formulaires --- */
+.contour { border: 2px solid var(--or); background: var(--ivoire-2); }
+.kan-form input[type="text"], .kan-form input[type="email"], .kan-form textarea { border: 1.5px solid rgba(201, 162, 39, 0.7); }
+.kan-newsletter h2 { color: var(--or-fonce); }
+
+/* --- Pied de page --- */
+.kan-footer { background: #14110d; }
+.kan-footer-col h3 { color: var(--or-clair); }
+.kan-footer-col a:hover { color: var(--or-clair); }
+.kan-footer-social a:hover svg { fill: var(--or-clair); }
+
+/* --- Liens légaux --- */
+.legal h1 { border-left: 5px solid var(--or); }
+.legal-contenu h2 { color: var(--or-fonce); }
+.legal-contenu a { color: var(--or-fonce); }
+
+.enfin {
+  background: linear-gradient(135deg, var(--noir) 0%, var(--noir-2) 100%);
+  border-top: 1px solid rgba(201, 162, 39, 0.35);
+}
