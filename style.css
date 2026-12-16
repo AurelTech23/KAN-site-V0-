@@ -280,6 +280,14 @@ h1{
   border: 1px solid #eee;
 }
 
+#map:fullscreen {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none;
+  border-radius: 0;
+  border: none;
+}
+
 #placemap {
   display: flex;
   justify-content: center;

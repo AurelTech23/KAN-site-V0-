@@ -36,6 +36,33 @@ function replayAccueilTag() {
 
 
 
+// Bouton plein écran de la carte (API Fullscreen native, sans plugin)
+const FullscreenControl = L.Control.extend({
+  options: { position: 'topright' },
+  onAdd: function () {
+    const btn = L.DomUtil.create('button', 'leaflet-bar leaflet-control');
+    btn.type = 'button';
+    btn.innerHTML = '\u26F6';
+    btn.title = 'Plein \u00e9cran';
+    btn.setAttribute('aria-label', 'Plein \u00e9cran');
+    btn.style.cssText = 'width:30px; height:30px; font-size:17px; line-height:1; cursor:pointer; background:white; color:#333;';
+    L.DomEvent.on(btn, 'click', function () {
+      const el = document.getElementById('map');
+      if (!document.fullscreenElement) {
+        if (el.requestFullscreen) el.requestFullscreen();
+      } else {
+        document.exitFullscreen();
+      }
+    });
+    return btn;
+  }
+});
+new FullscreenControl().addTo(map);
+
+document.addEventListener('fullscreenchange', function () {
+  setTimeout(function () { map.invalidateSize(); }, 150);
+});
+
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; OpenStreetMap contributors'
 }).addTo(map);
