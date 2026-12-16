@@ -143,7 +143,6 @@ const matieresParPays = [
     coords: [44.0, 20.5],
     zoom: 6,
     image: null,
-    emoji: '🌿',
     intro: 'Laurier des Balkans.',
     matieres: [
       ['Laurier', 'Quosentis', false]
