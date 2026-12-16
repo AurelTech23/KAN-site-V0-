@@ -936,4 +936,7 @@ h1{
   .leaflet-popup-content h3 { font-size: 1.1em !important; }
   .leaflet-popup-content img[style*="width:80px"] { width: 50px !important; height: 50px !important; }
   #map { height: 65vh; }
+  .leaflet-popup-close-button { font-size: 26px !important; line-height: 1; padding: 8px 10px 0 0; }
 }
+
+.leaflet-popup-close-button { font-size: 20px; }
