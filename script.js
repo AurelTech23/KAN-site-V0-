@@ -151,14 +151,14 @@ const matieresParPays = [
   }
 ];
 
-const logoBioSvg = '<svg width="13" height="13" viewBox="0 0 24 24" style="vertical-align:-2px;" role="img" aria-label="Agriculture biologique"><rect width="24" height="24" rx="4" fill="#3d8b37"/><path d="M12 4.5 C7.5 8 6.5 13 12 19.5 C17.5 13 16.5 8 12 4.5 Z" fill="#fff"/><circle cx="12" cy="8.2" r="1" fill="#3d8b37"/><circle cx="10.2" cy="10.6" r="1" fill="#3d8b37"/><circle cx="13.8" cy="10.6" r="1" fill="#3d8b37"/><circle cx="12" cy="12.8" r="1" fill="#3d8b37"/><circle cx="12" cy="15.4" r="1" fill="#3d8b37"/></svg>';
+const logoBioSrc = '/src/Agriculture%20biologique.jfif';
+const logoBioImg = '<img src="' + logoBioSrc + '" alt="Agriculture biologique" style="height:13px; width:auto; vertical-align:-2px;">';
 
 const markersParPays = {};
 matieresParPays.forEach(function (entry) {
   const liste = entry.matieres.map(function (mp) {
-    const logo = mp[2] ? logoBioSvg + ' ' : '';
-    const bio = mp[2] ? '' : ' · Pas bio';
-    return '<p style="margin:2px 5px; font-size:11px; line-height:1.3;">' + logo + '<strong>' + mp[0] + '</strong>' + bio + '</p>';
+    const logo = mp[2] ? logoBioImg + ' ' : '';
+    return '<p style="margin:2px 5px; font-size:11px; line-height:1.3;">' + logo + '<strong>' + mp[0] + '</strong></p>';
   }).join('');
 
   const header = entry.image
@@ -182,6 +182,10 @@ matieresParPays.forEach(function (entry) {
       ${liste}
     </div>
     <p style="margin:5px 0; font-size:12px;">📍 ${entry.pays} — ${libelle}</p>
+    <div style="display:flex; justify-content:flex-end; align-items:center; gap:5px; margin-top:4px;">
+      <img src="${logoBioSrc}" alt="Agriculture biologique" style="height:14px; width:auto;">
+      <span style="font-size:10px; color:#888;">Agriculture biologique</span>
+    </div>
   </div>`;
 
   const marker = L.marker(entry.coords).addTo(map).bindPopup(popup, { maxWidth: 460, autoPan: true, autoPanPadding: L.point ? L.point(40, 40) : [40, 40] });
