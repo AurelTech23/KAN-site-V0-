@@ -276,14 +276,6 @@ h1{
   color:#b1c04a;
 }
 
-.formulaire h1, .kan-contact h1 {
-  color: #b1c04a;
-  font-size: 2.5em;
-  border-left: 5px solid #b1c04a;
-  padding-left: 15px;
-  text-align: left;
-}
-
 #monimage{
   height: 310px;
   width: 600px;
@@ -514,6 +506,7 @@ h1{
 }
 
 .apropos-carte {
+  background: white;
   border-radius: 16px;
   box-shadow: 0 4px 16px rgba(46, 120, 166, 0.1);
   overflow: hidden;
@@ -618,6 +611,7 @@ h1{
 }
 
 .parfum-carte {
+  background: white;
   border-radius: 20px;
   box-shadow: 0 8px 24px rgba(46, 120, 166, 0.12);
   overflow: hidden;
