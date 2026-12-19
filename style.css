@@ -688,6 +688,7 @@ h1{
   font-weight: 700;
   font-family: 'Montserrat', sans-serif;
   letter-spacing: 0.3px;
+  white-space: nowrap;
 }
 
 .parfum-infos h2::after {
