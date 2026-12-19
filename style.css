@@ -80,7 +80,7 @@ h1, h2, h3 {
 }
 
 .menu button {
-  background: transparent;
+  background: linear-gradient(180deg, #ffffff 0%, #f5ecc9 100%);
   border: 1.5px solid black;
   color: black;
   padding: 5px 11px;
@@ -88,12 +88,20 @@ h1, h2, h3 {
   font-family: 'Montserrat', sans-serif;
   cursor: pointer;
   font-size: 14px;
-  transition: all 0.3s ease;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.25), 0 3px 6px rgba(0,0,0,0.15);
+  transition: all 0.15s ease;
 }
 
 .menu button:hover {
   background: white;
   color: #b1c04a;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 rgba(0,0,0,0.25), 0 5px 8px rgba(0,0,0,0.18);
+}
+
+.menu button:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.25), 0 2px 3px rgba(0,0,0,0.12);
 }
 
 .accueil-carte-logo {
